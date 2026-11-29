@@ -100,21 +100,6 @@ cd backend
 npm start
 ```
 
-### Configure AI Endpoint (optional helper)
-
-There are two helper scripts in `backend/`:
-
-- `configure-ai.js` prompts for your endpoint and writes `backend/.env`.
-- `find-agent-endpoint.js` tries common paths to discover a working "generate/chat" endpoint.
-
-Run one of these from `backend/` after setting `AI_ACCESS_KEY` in your environment:
-
-```bash
-node configure-ai.js
-# or
-node find-agent-endpoint.js
-```
-
 ### Test the API
 
 With the backend running:
