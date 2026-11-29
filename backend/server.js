@@ -7,7 +7,7 @@ require('dotenv').config();
 const degreePlanningService = require('./services/degreePlanningService');
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = 3001; // must match httpServerHandler({ port }) in worker.js
 
 // shortcut: the AI prompt only knows the CS course list, add majors back once the prompt is built per major
 const MAJORS = ['Computer Science'];
@@ -19,6 +19,7 @@ app.use(cors({
   credentials: true
 }));
 
+/* not needed for cloudflare hosting
 // Rate limiting
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
@@ -26,6 +27,7 @@ const limiter = rateLimit({
   message: 'Too many requests from this IP, please try again later.'
 });
 app.use(limiter);
+*/
 
 // Body parsing middleware
 app.use(express.json({ limit: '10mb' }));
@@ -94,7 +96,7 @@ app.use((err, req, res, next) => {
 });
 
 // 404 handler
-app.use('*', (req, res) => {
+app.use((req, res) => {
   res.status(404).json({
     success: false,
     error: 'Route not found'
@@ -102,9 +104,9 @@ app.use('*', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`🚀 CougarDegree Backend running on port ${PORT}`);
-  console.log(`📊 Health check: http://localhost:${PORT}/health`);
-  console.log(`🎓 Degree planning: http://localhost:${PORT}/api/degree-plan`);
+  //console.log(`🚀 CougarDegree Backend running on port ${PORT}`);
+  //console.log(`📊 Health check: http://localhost:${PORT}/health`);
+  //console.log(`🎓 Degree planning: http://localhost:${PORT}/api/degree-plan`);
 });
 
 module.exports = app;

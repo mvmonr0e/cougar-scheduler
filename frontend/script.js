@@ -8,7 +8,7 @@ class CougarDegreePlanner {
         this.loadingSpinner = document.getElementById('loadingSpinner');
         
         // Backend API configuration
-        this.apiBaseUrl = 'http://localhost:3001/api';
+        this.apiBaseUrl = '/api';
         
         this.initializeEventListeners();
         this.initializeSampleData();
