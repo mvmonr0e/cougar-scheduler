@@ -46,21 +46,18 @@ The result: Students get personalized degree plans that are not just feasible, b
 ### Prerequisites
 
 - Node.js 18+ and npm
-- Optional: DigitalOcean AI Agent (or any compatible endpoint) and access key
+- A Cloudflare account with an AI Search instance holding the UH catalog
 
 ### Repository Layout
 
 - `frontend/` Static HTML/CSS/JS app served with a tiny Express server
-- `backend/` Node.js/Express API that calls the AI agent and parses responses
+- `backend/` Node.js/Express API that calls Cloudflare AI Search + Workers AI and parses responses
 
 ### Environment Variables
 
 Create a `.env` file inside `backend/` (gitignored):
 
 ```
-AI_ENDPOINT_URL=<your-ai-endpoint-url>
-AI_ACCESS_KEY=<your-access-key>
-
 # Server config
 PORT=3001
 NODE_ENV=development
@@ -111,11 +108,10 @@ node test-api.js
 
 ### Security
 
-- Keep `AI_ACCESS_KEY` only in environment variables or `backend/.env`.
 - Avoid logging keys. If present, remove any logs that print key prefixes.
 
 ### Troubleshooting
 
 - CORS errors: Ensure `FRONTEND_URL` matches the frontend origin and restart backend.
-- 401 from AI agent: Verify `AI_ACCESS_KEY` and `AI_ENDPOINT_URL`.
+- AI errors: check `AI_SEARCH_INSTANCE` in `wrangler.jsonc` and run with `npx wrangler dev` (bindings are not available under plain node).
 - Connection errors: The helper scripts can validate and suggest endpoints.

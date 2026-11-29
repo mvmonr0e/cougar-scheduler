@@ -1,6 +1,8 @@
+import { env } from 'cloudflare:workers';
 import { httpServerHandler } from 'cloudflare:node';
-import './server.js';
 
-//const PORT = Number(process.env.PORT);
+// expose bindings to the CommonJS Express code before it loads
+globalThis.CF_ENV = env;
+await import('./server.js');
 
 export default httpServerHandler({ port: 3001 });

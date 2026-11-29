@@ -470,12 +470,13 @@ class CougarDegreePlanner {
             console.log('📡 Response status:', response.status);
             console.log('📡 Response ok:', response.ok);
 
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
+            const data = await response.json().catch(() => ({}));
+            // testing: uncomment to dump the full API response
+            // console.log('📊 AI Response JSON:', JSON.stringify(data, null, 2));
 
-            const data = await response.json();
-            console.log('📊 AI Response data:', data);
+            if (!response.ok) {
+                throw new Error(data.message || `HTTP error! status: ${response.status}`);
+            }
             
             if (data.success) {
                 console.log('✅ AI data converted successfully');
@@ -517,21 +518,11 @@ class CougarDegreePlanner {
                 courses: sem.courses.map(course => ({
                     code: course.code,
                     name: course.name,
-                    credits: course.credits,
-                    prerequisites: course.prerequisites || [],
-                    type: course.type === 'major prerequisites' ? 'required' : 
-                          course.type === 'general education' ? 'general' : 
-                          course.type === 'major core' ? 'required' : 'elective'
+                    credits: course.credits
                 }))
             })),
-            required: degreePlan.coreCourses || [],
-            electives: degreePlan.electiveCourses || [],
-            general: degreePlan.generalEducation || [],
             completedCredits: completedCredits,
-            progressPercentage: progressPercentage,
-            recommendations: aiData.recommendations || [],
-            timeline: aiData.timeline || '4 years (8 semesters)',
-            metadata: aiData.metadata || {}
+            progressPercentage: progressPercentage
         };
         
         console.log('✅ Converted data:', converted);

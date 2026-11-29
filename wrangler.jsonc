@@ -2,6 +2,17 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cougardegree",
   "main": "backend/worker.js",
+  "ai_search_namespaces": [
+    {
+      "binding": "AI_SEARCH",
+      "namespace": "default",
+      "remote": true
+    }
+  ],
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  },
   "compatibility_date": "2026-11-23",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
@@ -10,5 +21,8 @@
   },
   "assets": {
     "directory": "frontend"
+  },
+  "vars": {
+    "AI_SEARCH_INSTANCE": "cougardegree-ai-search"
   }
 }
